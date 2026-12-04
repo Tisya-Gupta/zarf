@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import starlightLlmsTxt from "starlight-llms-txt";
 import starlightSidebarTopics from "starlight-sidebar-topics";
 import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -93,6 +94,7 @@ const topicsOption: Record<string, string[]> = {
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://docs.zarf.dev",
   prerenderConflictBehavior: "error",
   cacheDir: "./.cache/astro",
   redirects: {
@@ -158,7 +160,12 @@ export default defineConfig({
         "@fontsource/source-code-pro/400.css",
       ],
       lastUpdated: true,
-      plugins: [starlightSidebarTopics(topics, { topics: topicsOption })],
+      plugins: [
+        starlightSidebarTopics(topics, { topics: topicsOption }),
+        starlightLlmsTxt({
+          exclude: versions.map((v) => `${v.slug}/**`),
+        }),
+      ],
     }),
   ],
 });
